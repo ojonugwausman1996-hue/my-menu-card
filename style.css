@@ -1,0 +1,65 @@
+/* General page setup */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #00111a 0%, #000 100%);
+  margin: 0;
+}
+
+/* The main space container */
+.space {
+  position: relative;
+  width: 60vmin;   /* Scales with viewport size */
+  height: 60vmin;  /* Keeps perfect circle proportions */
+}
+
+/* Earth (centered) */
+.earth {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30vmin;
+  height: 30vmin;
+  background-color: royalblue;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 40px rgba(65, 105, 225, 0.7);
+}
+
+/* The orbit path */
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60vmin;
+  height: 60vmin;
+  transform: translate(-50%, -50%);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  animation: orbit 8s linear infinite;
+}
+
+/* The moon */
+.moon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 8vmin;
+  height: 8vmin;
+  background-color: gray;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+}
+
+/* Orbit rotation animation */
+@keyframes orbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
